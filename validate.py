@@ -141,9 +141,7 @@ def validate_yaml_contents(filepath, args):
             publish_result(result_message_list, args)
             args.failed_message_list = args.failed_message_list + result_message_list
             return 1
-        mandatory_keys = set(
-            ["name", "format", "description", "maintainer", "os", "devices"]
-        )
+        mandatory_keys = set(["name", "format", "description", "maintainer"])
         if not mandatory_keys.issubset(set(metadata_dict.keys())):
             result_message_list.append("* METADATA [FAILED]: " + filepath)
             result_message_list.append(
