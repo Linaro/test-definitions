@@ -4,14 +4,6 @@ metadata:
     description: "Execute all available bionic-libc-tests and fetch data."
     maintainer:
         - daniel.diaz@linaro.org
-    os:
-        - android
-    devices:
-        - juno
-        - hi6220-hikey
-        - x15
-    scope:
-        - performance
     environment:
         - lava-test-shell
 

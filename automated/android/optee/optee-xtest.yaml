@@ -4,15 +4,6 @@ metadata:
     description: "OP-TEE sanity test suite"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-        - performance
-    devices:
-        - hi6220-hikey
-        - hi6220-hikey-bl
-        - juno
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

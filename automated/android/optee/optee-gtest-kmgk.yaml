@@ -4,14 +4,6 @@ metadata:
     description: "OP-TEE KMGK gtest"
     maintainer:
         - victor.chong@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-        - performance
-    devices:
-        - hi6220-hikey
-        - hi6220-hikey-bl
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

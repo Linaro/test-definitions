@@ -9,15 +9,6 @@ metadata:
     maintainer:
         - lisa.nguyen@linaro.org
         - chase.qi@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-        - performance
-    devices:
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
     dependency_path:
         - /automated/bin/*/busybox
         - /automated/lib/*
