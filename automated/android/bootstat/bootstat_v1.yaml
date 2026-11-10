@@ -6,12 +6,6 @@ metadata:
                     This yaml test definition is only for LAVA V1"
     maintainer:
         - yongqin.liu@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - hikey
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*
