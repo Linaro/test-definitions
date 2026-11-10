@@ -5,14 +5,7 @@ metadata:
                   https://developer.android.com/studio/releases/platform-tools"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - ubuntu
-        - debian
-    devices:
-        - lxc
 
-    scope:
-        - functional
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

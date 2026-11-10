@@ -4,12 +4,6 @@ metadata:
     description: "ssd-mobilenet job, running ssd-mobilenet benchmark through mlperf."
     maintainer:
         - theodore.grey@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - hip07-d05
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

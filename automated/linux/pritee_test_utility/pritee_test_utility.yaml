@@ -4,13 +4,6 @@ metadata:
     description: "PlayReady Interface for Trusted Execution Environment Test Utility"
     maintainer:
         - arthur.she@linaro.org
-    os:
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - dragonboard-410c
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

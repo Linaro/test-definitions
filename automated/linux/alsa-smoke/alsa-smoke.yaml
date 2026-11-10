@@ -6,16 +6,6 @@ metadata:
       No actual playback or record tests are performed."
     maintainer:
         - milosz.wasilewski@oss.qualcomm.com
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - imx8mm-lpddr4-evk
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

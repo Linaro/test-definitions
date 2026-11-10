@@ -7,13 +7,6 @@ metadata:
     maintainer:
         - stevan.radakovic@linaro.org
         - remi.duraffort@linaro.org
-    os:
-        - debian
-        - ubuntu
-    devices:
-        - qemu
-    scope:
-        - functional
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

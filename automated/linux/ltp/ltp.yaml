@@ -5,12 +5,6 @@ metadata:
     maintainer:
         - milosz.wasilewski@linaro.org
         - fathi.boudra@linaro.org
-    os:
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - all
     dependency_path:
         - /automated/bin/*/skipgen
         - /automated/lib/*

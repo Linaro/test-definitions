@@ -9,21 +9,8 @@ metadata:
           requirement to use TPM."
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - functional
     environment:
         - lava-test-shell
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - d05
-        - imx8mmevk
-        - imx6ullevk
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

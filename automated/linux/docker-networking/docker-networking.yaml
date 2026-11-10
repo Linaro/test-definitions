@@ -6,21 +6,8 @@ metadata:
                   default should use 'bridge' network."
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - functional
     environment:
         - lava-test-shell
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - thunderX
-        - d05
-        - imx8mm-evk
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

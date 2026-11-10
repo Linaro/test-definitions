@@ -6,25 +6,7 @@ metadata:
     maintainer:
         - milosz.wasilewski@linaro.org
         - chase.qi@linaro.org
-    os:
-        - ubuntu
-        - debian
-        - centos
-        - fedora
-        - openembedded
-    devices:
-        - d03
-        - d05
-        - juno
-        - beaglebone-black
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
 
-    scope:
-        - functional
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

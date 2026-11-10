@@ -5,13 +5,6 @@ metadata:
                   Test runs chromium, chrome and firefox browser test cases."
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

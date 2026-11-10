@@ -6,13 +6,6 @@ metadata:
         - lava-test-shell
     maintainer:
         - josep.puigdemont@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    devices:
-        - x86
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

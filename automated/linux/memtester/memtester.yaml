@@ -4,16 +4,6 @@ metadata:
     description: "Stress test to find memory subsystem faults"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-        - stress
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

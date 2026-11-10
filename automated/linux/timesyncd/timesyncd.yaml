@@ -7,20 +7,8 @@ metadata:
         NTP server to check whether the time is synced properly."
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - functional
     environment:
         - lava-test-shell
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - imx8mmevk
-        - imx6ullevk
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

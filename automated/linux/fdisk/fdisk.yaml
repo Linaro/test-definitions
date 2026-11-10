@@ -6,19 +6,6 @@ metadata:
     maintainer:
         - anders.roxell@linaro.org
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - juno
-        - x15
-        - x86
-        - i386
     environment:
         - lava-test-shell
     dependency_path:

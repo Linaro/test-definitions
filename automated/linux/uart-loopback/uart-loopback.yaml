@@ -9,19 +9,6 @@ metadata:
                   parity, CTS/RTS, and stop bit settings."
     maintainer:
         - ryan.harkin@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - functional
-        - uart
-        - loopback
-    devices:
-        - rzn1d
-        - soca9
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

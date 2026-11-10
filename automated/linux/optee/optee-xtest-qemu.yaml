@@ -4,13 +4,6 @@ metadata:
     description: "OP-TEE sanity test suite using QEMU"
     maintainer:
         - fathi.boudra@linaro.org
-    os:
-        - openembedded
-        - debian
-    scope:
-        - functional
-    devices:
-        - x86
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

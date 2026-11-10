@@ -5,27 +5,6 @@ metadata:
                   docker. Test run will be triggered over ssh"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - ubuntu
-        - debian
-        - centos
-        - fedora
-        - openembedded
-    devices:
-        - d03
-        - d05
-        - juno
-        - beaglebone-black
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
-        - x15
-
-    scope:
-        - functional
-        - performance
 
 params:
     # Skip docker installation or not.

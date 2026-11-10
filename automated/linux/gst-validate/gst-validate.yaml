@@ -5,12 +5,6 @@ metadata:
                   For more information: https://gstreamer.freedesktop.org/data/doc/gstreamer/head/gst-validate/html/"
     maintainer:
         - anibal.limon@linaro.org
-    os:
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - dragonboard410c
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

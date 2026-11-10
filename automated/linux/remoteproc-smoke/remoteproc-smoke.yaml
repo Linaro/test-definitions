@@ -6,16 +6,6 @@ metadata:
       up, e.g. because its firmware could not be loaded."
     maintainer:
         - loic.minier@oss.qualcomm.com
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - qcs6490-rb3gen2
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

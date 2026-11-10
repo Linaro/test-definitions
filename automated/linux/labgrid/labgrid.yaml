@@ -6,15 +6,6 @@ metadata:
     description: "Run labgrid tests in lava docker test shell"
     maintainer:
         - chase.qi@linaro.org
-    scope:
-        - performance
-        - functional
-    os:
-        - python:3.13 # Debian Trixie based docker image.
-        - Debian
-        - Ubuntu
-    devices:
-        - all
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

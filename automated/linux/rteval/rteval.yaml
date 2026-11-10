@@ -15,16 +15,6 @@ metadata:
                   collected during the run and the statistical analysis of the run.
     maintainer:
         - anders.roxell@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - performance
-    devices:
-        - x86
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

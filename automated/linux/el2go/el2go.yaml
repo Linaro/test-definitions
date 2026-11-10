@@ -21,13 +21,6 @@ metadata:
         This is done by setting RESET_SE05X to True."
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - imx8mm
-        - imx6ull
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

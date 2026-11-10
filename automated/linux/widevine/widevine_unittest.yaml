@@ -6,13 +6,6 @@ metadata:
                   an NPAPI plugin like Flash or Silverlight. This test runs widevine_ce_cdm_unittest"
     maintainer:
         - arthur.she@linaro.org
-    os:
-        - openembedded
-        - debian
-    scope:
-        - functional
-    devices:
-        - imx8mq-evk
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

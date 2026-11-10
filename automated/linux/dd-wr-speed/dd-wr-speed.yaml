@@ -4,16 +4,6 @@ metadata:
     description: "dd write/read speed test."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - fedora
-        - openembedded
-    devices:
-        - mustang
-        - hi6220-hikey
-        - apq8016-sbc
-    scope:
-        - performance
     environment:
         - lava-test-shell
     dependency_path:

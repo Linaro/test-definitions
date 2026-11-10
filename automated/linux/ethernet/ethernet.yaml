@@ -4,27 +4,6 @@ metadata:
     description: "This test checks if Ethernet is up and prints IP address."
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - beaglebone-black
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
-        - d03
-        - d05
-        - overdrive
-        - mustang
-        - moonshot
-        - thunderX
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

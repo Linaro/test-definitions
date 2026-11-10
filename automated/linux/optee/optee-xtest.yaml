@@ -4,15 +4,6 @@ metadata:
     description: "OP-TEE sanity test suite"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - openembedded
-        - debian
-    scope:
-        - functional
-        - performance
-    devices:
-        - juno
-        - hi6220-hikey
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*
