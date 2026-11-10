@@ -4,21 +4,6 @@ metadata:
     description: "Simple test that checks whether gcc compilation works"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - mustang
-        - overdrive
-        - moonshot
-        - thunderX
-        - d03
-        - d05
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

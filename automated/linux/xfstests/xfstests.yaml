@@ -6,13 +6,6 @@ metadata:
     maintainer:
         - anders.roxell@linaro.org
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - all
     environment:
         - lava-test-shell
     dependency_path:

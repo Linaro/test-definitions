@@ -7,21 +7,6 @@ metadata:
 
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - juno
-        - overdrive
-        - d05
-        - d03
-        - hi6220-hikey
-        - apq8016-sbc
-        - rtsm_fvp_base-aemv8a
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

@@ -5,18 +5,6 @@ metadata:
     maintainer:
         - milosz.wasilewski@linaro.org
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    devices:
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
-        - x15
-    scope:
-        - performance
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

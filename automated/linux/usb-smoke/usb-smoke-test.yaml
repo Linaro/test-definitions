@@ -6,26 +6,6 @@ metadata:
     maintainer:
         - chase.qi@linaro.org
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - vexpress-tc2
-        - beaglebone-black
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - overdrive
-        - d02
-        - d03
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

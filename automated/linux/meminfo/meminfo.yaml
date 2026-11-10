@@ -4,16 +4,6 @@ metadata:
     description: "Collect the information in /proc/meminfo after boot."
     maintainer:
         - ryan.harkin@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - oe
-    scope:
-        - functional
-    devices:
-        - rzn1d
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

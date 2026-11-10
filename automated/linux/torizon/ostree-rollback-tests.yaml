@@ -6,14 +6,6 @@ metadata:
     description: "Run appliance rollback tests in LAVA."
     maintainer:
         - stevan.radakovic@linaro.org
-    os:
-        - debian
-        - ubuntu
-    devices:
-        - qemu
-        - lol
-    scope:
-        - functional
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

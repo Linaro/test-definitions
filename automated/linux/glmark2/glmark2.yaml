@@ -5,13 +5,6 @@ metadata:
                   measure different aspects of OpenGL (ES) 2.0 performance like video, graphics and display."
     maintainer:
         - anibal.limon@linaro.org
-    os:
-        - openembedded
-    scope:
-        - performance
-    devices:
-        - dragonboard410c
-        - dragonboard820c
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

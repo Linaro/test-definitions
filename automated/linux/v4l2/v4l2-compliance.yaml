@@ -4,14 +4,6 @@ metadata:
     description: "v4l2 Compliance test suite"
     maintainer:
         - ryan.harkin@linaro.org
-    os:
-        - openembedded
-        - debian
-    scope:
-        - functional
-    devices:
-        - imx7s-warp
-        - hikey
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

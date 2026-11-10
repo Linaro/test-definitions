@@ -11,12 +11,6 @@ metadata:
     crt unit tests."
     maintainer:
         - theodore.grey@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - dragonboard-845c
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

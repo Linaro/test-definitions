@@ -4,12 +4,6 @@ metadata:
     description: "Run fuego tests with LAVA. Refer to http://fuegotest.org/"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - docker
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

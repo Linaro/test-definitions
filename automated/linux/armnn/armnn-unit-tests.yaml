@@ -4,15 +4,6 @@ metadata:
     description: "Carry out armnn unit tests."
     maintainer:
         - theodore.grey@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - synquacer
-        - dragonboard-845c
-        - hi960-hikey
-        - stm32mp1
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

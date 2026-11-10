@@ -13,15 +13,7 @@ metadata:
 
     maintainer:
         - someone@linaro.org
-    os:
-        - debian
-        - ubuntu
-    scope:
-        - functional
 
-    devices:
-        - aarch64
-        - x86_64
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

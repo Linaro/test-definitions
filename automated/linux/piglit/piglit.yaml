@@ -5,16 +5,6 @@ metadata:
                   For more information: https://piglit.freedesktop.org/"
     maintainer:
         - anibal.limon@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - dragonboard410c
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

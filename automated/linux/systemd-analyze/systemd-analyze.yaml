@@ -11,16 +11,6 @@ metadata:
         system manager debugging.
     maintainer:
         - anders.roxell@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - boot performance
-    devices:
-        - all
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

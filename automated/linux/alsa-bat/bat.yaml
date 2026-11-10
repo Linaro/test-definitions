@@ -4,16 +4,6 @@ metadata:
     description: "Run the ALSA Basic Audio Test"
     maintainer:
         - broonie@kernel.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - oe
-    scope:
-        - functional
-    devices:
-        - all
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

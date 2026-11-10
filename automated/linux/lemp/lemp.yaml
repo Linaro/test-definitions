@@ -6,18 +6,6 @@ metadata:
                   MySQL and PHP."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - centos
-    scope:
-        - functional
-    devices:
-        - mustang
-        - overdrive
-        - moonshot
-        - thunderX
-        - d03
-        - d05
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*

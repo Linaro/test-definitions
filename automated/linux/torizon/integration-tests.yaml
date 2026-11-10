@@ -6,13 +6,6 @@ metadata:
     description: "Run appliance integration tests in LAVA."
     maintainer:
         - stevan.radakovic@linaro.org
-    os:
-        - debian
-        - ubuntu
-    devices:
-        - qemu
-    scope:
-        - functional
     dependency_path:
         - /automated/lib/*
         - /automated/utils/*
