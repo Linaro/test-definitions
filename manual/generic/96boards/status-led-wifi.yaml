@@ -4,14 +4,6 @@ metadata:
     description: "Test if WiFi staus LED works on 96board."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

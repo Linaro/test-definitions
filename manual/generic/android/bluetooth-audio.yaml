@@ -4,12 +4,6 @@ metadata:
     description: "Test if Bluetooth audio works well"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
     environment:
         - manual-test
 

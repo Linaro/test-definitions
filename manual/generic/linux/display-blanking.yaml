@@ -4,13 +4,6 @@ metadata:
     description: "Test display blanking on Debian."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

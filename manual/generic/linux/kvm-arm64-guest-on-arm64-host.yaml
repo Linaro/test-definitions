@@ -4,13 +4,6 @@ metadata:
     description: "Test kvm running on arm64 bit guest on arm64 bit host"
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
     environment:
         - manual-test
 

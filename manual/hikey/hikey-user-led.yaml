@@ -4,13 +4,6 @@ metadata:
     description: "Test if user LED working on Hikey board."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
     environment:
         - manual-test
 

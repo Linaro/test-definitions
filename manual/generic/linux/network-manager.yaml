@@ -4,13 +4,6 @@ metadata:
     description: "Test network features work."
     maintainer:
         - brendan.wood@foundires.io
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - am64x
     environment:
         - manual-test
 

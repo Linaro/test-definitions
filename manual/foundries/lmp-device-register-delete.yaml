@@ -4,19 +4,6 @@ metadata:
     description: "Re-register device after deleting sql.db"
     maintainer:
         - brendan.wood@foundries.io
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - imx6mm-evk
-        - imx8mm-evk
-        - imx8mm-evk-sec
-        - imx8mp-evk
-        - imx8mq-evk
-        - bcm2711-rpi-4-b
-        - stm32mp32mp157c-dk2
     environment:
         - manual-test
 

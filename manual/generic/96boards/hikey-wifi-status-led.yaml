@@ -4,13 +4,6 @@ metadata:
     description: "Test if WiFi staus LED working on Hikey board."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
     environment:
         - manual-test
 

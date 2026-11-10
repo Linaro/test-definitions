@@ -4,17 +4,6 @@ metadata:
     description: "Check 'Power OFF' function on hardware board."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

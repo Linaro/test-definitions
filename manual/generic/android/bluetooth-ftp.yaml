@@ -4,14 +4,6 @@ metadata:
     description: "Test if Bluetooth file transfer works well"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - hi6220-hikey
     environment:
         - manual-test
 

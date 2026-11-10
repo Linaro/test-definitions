@@ -4,17 +4,6 @@ metadata:
     description: "Measure sdcard read/write speed with dd command."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - benchmark
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - hi6220-hikey
-        - db410c
     environment:
         - manual-test
 

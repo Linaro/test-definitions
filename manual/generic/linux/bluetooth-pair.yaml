@@ -4,14 +4,6 @@ metadata:
     description: "Test if Bluetooth scan, pairing and file transfer works."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 
