@@ -4,12 +4,6 @@ metadata:
     description: "Check enablement of USB 3.0 on Samsung Arndale 5250 board."
     maintainer:
         - botao.sun@linaro.org
-    os:
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - arndale
     environment:
         - manual-test
 

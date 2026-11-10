@@ -4,13 +4,6 @@ metadata:
     description: "Test if user LED working on Dragonboard 410c."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - functional
-    devices:
-        - apq8016-sbc
     environment:
         - manual-test
 

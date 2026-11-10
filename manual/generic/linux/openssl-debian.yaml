@@ -8,16 +8,6 @@ metadata:
             ref: https://www.openssl.org"
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
     environment:
         - manual-test
 

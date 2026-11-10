@@ -4,22 +4,6 @@ metadata:
     description: "Test if the serial connection to the board works"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - vexpress-a9
-        - vexpress-tc2
-        - juno
-        - arndale
-        - ifc6410
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

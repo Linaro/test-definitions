@@ -4,17 +4,6 @@ metadata:
     description: "Check if switching HDMI resolution on monitor works from Terminal."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

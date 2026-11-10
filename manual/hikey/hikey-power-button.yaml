@@ -4,13 +4,6 @@ metadata:
     description: "Test if the behaviour of hikey power button follows the definition in hardware user guide."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
     environment:
         - manual-test
 

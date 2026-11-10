@@ -4,20 +4,6 @@ metadata:
     description: "Test if HDMI video output works well"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - vexpress-a9
-        - vexpress-tc2
-        - arndale
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

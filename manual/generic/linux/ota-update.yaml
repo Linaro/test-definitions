@@ -4,13 +4,6 @@ metadata:
     description: "Test if OTA update for Foundries Factory is sucessful."
     maintainer:
         - brendan.wood@foundires.io
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - am64x
     environment:
         - manual-test
 

@@ -4,13 +4,6 @@ metadata:
     description: "Test if small file can be downloaded via WiFi."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 
