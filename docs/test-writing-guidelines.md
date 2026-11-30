@@ -175,6 +175,14 @@ Test case works with/without LAVA and can be tested locally.
 A general test definition file should contain the below keywords and steps::
 
     metadata:
+      format: Lava-Test Test Definition 1.0
+      name: smoke-tests-basic
+      description: "Run basic smoke tests."
+      maintainer:
+        - first.last@example.com
+      dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
     # Define parameters required by test case with default values.
     params:
       SKIP_INSTALL: False
