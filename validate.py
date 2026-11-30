@@ -25,6 +25,12 @@ except ImportError as e:
     sys.exit(1)
 
 
+TESTDEF_FORMATS = [
+    "Lava-Test Test Definition 1.0",
+    "Manual Test Definition 1.0",
+]
+
+
 def print_stderr(message):
     sys.stderr.write(message)
     sys.stderr.write("\n")
@@ -125,6 +131,16 @@ def validate_yaml_contents(filepath, args):
             args.failed_message_list = args.failed_message_list + result_message_list
             exit(1)
         metadata_dict = y["metadata"]
+        test_format = metadata_dict.get("format")
+        if test_format not in TESTDEF_FORMATS:
+            result_message_list.append("* METADATA [FAILED]: " + filepath)
+            result_message_list.append(
+                "\t'format' has incorrect value: %s (supported: %s)"
+                % (test_format, ", ".join(TESTDEF_FORMATS))
+            )
+            publish_result(result_message_list, args)
+            args.failed_message_list = args.failed_message_list + result_message_list
+            return 1
         mandatory_keys = set(
             ["name", "format", "description", "maintainer", "os", "devices"]
         )
@@ -132,7 +148,9 @@ def validate_yaml_contents(filepath, args):
             result_message_list.append("* METADATA [FAILED]: " + filepath)
             result_message_list.append(
                 "\tmandatory keys missing: %s"
-                % mandatory_keys.difference(set(metadata_dict.keys()))
+                % ", ".join(
+                    sorted(mandatory_keys.difference(set(metadata_dict.keys())))
+                )
             )
             result_message_list.append(
                 "\tactual keys present: %s" % metadata_dict.keys()
@@ -140,8 +158,8 @@ def validate_yaml_contents(filepath, args):
             publish_result(result_message_list, args)
             args.failed_message_list = args.failed_message_list + result_message_list
             return 1
-        for key in mandatory_keys:
-            if len(metadata_dict[key]) == 0:
+        for key in sorted(mandatory_keys):
+            if not metadata_dict[key]:
                 result_message_list.append("* METADATA [FAILED]: " + filepath)
                 result_message_list.append("\t%s has no content" % key)
                 publish_result(result_message_list, args)
@@ -153,16 +171,6 @@ def validate_yaml_contents(filepath, args):
         if metadata_dict["name"].find(" ") > -1:
             result_message_list.append("* METADATA [FAILED]: " + filepath)
             result_message_list.append("\t'name' contains whitespace")
-            publish_result(result_message_list, args)
-            args.failed_message_list = args.failed_message_list + result_message_list
-            return 1
-        # check 'format' value
-        if metadata_dict["format"] not in [
-            "Lava-Test Test Definition 1.0",
-            "Manual Test Definition 1.0",
-        ]:
-            result_message_list.append("* METADATA [FAILED]: " + filepath)
-            result_message_list.append("\t'format' has incorrect value")
             publish_result(result_message_list, args)
             args.failed_message_list = args.failed_message_list + result_message_list
             return 1
