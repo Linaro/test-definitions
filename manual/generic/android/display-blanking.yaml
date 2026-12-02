@@ -4,19 +4,6 @@ metadata:
     description: "Test display blanking."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - vexpress-a9
-        - vexpress-tc2
-        - arndale
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

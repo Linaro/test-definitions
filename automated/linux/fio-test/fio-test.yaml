@@ -6,25 +6,11 @@ metadata:
     maintainer:
         - naresh.kamboju@linaro.org
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    devices:
-        - mustang
-        - overdrive
-        - d05
-        - d03
-        - moonshot
-        - thunderX
-        - hi6220-hikey
-        - apq8016-sbc
-    scope:
-        - performance
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Specify block device partition that used for fio test. Example: /dev/sdb1

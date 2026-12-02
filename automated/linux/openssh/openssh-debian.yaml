@@ -8,18 +8,11 @@ metadata:
         More details in wiki: http://www.openssh.com/portable.html"
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-    scope:
-        - functional
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SKIP_INSTALL: "False"

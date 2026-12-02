@@ -4,17 +4,6 @@ metadata:
     description: "Test if ADB over USB works well"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - vexpress-a9
-        - vexpress-tc2
-        - arndale
-        - hi6220-hikey
     environment:
         - manual-test
 

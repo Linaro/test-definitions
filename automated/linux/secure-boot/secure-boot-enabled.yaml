@@ -8,16 +8,9 @@ metadata:
     https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html#globally-defined-variables
   maintainer:
     - javier.tia@linaro.org
-  os:
-    - debian
-    - ubuntu
-    - centos
-    - fedora
-    - archlinux
-  devices:
-    - all
-  scope:
-    - functional
+  dependency_path:
+    - /automated/lib/*
+    - /automated/utils/*
 
 params:
     SKIP_INSTALL: "False"

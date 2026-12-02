@@ -4,14 +4,6 @@ metadata:
     description: "Measure OpenGL FPS with glxgears and Tux Racer."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-    scope:
-        - benchmark
-    devices:
-        - hi6220-hikey
-        - db410c
-        - Bubblegum
     environment:
         - manual-test
 

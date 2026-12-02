@@ -4,13 +4,9 @@ metadata:
     description: "Run 'evl test' from Xenomai4"
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
-        - performance
-    devices:
-        - imx8mm-lpddr4-evk
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     TEST_LIST: "basic-xbuf \

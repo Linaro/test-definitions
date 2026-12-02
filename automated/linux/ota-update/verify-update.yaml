@@ -7,15 +7,10 @@ metadata:
 
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
 
-    devices:
-        - imx8mm
-        - imx6ull
-        - stm32mp15-disco
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
         UBOOT_VAR_TOOL: "fw_printenv"

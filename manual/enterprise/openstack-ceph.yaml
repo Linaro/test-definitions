@@ -4,16 +4,6 @@ metadata:
     description: "Functional tests of cloud instance"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - CentOS
-    scope:
-        - functional
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
-        - moonshot
     environment:
         - manual-test
 

@@ -4,15 +4,9 @@ metadata:
     description: "Run igt-gpu-tools with a given test list"
     maintainer:
         - arthur.she@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - dragonboard-410c
-        - x15
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     HDMI_DEV_NAME: "HDMI-A-1"

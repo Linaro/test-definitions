@@ -4,17 +4,11 @@ metadata:
     description: "Cryptsetup benchmark tests"
     maintainer:
         - nicolas.dechesne@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - crypto
-    devices:
-        - all
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SKIP_INSTALL: "false"

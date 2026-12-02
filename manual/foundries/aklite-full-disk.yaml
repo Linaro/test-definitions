@@ -6,17 +6,6 @@ metadata:
         more space in the disk."
     maintainer:
         - milosz.wasilewski@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - imx6mm-evk
-        - imx8mm-evk
-        - imx8mp-evk
-        - imx8mq-evk
-        - bcm2711-rpi-4-b
-        - stm32mp32mp157c-dk2
     environment:
         - manual-test
 

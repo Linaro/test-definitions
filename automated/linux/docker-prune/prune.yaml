@@ -8,12 +8,9 @@ metadata:
 
     maintainer:
         - brendan.wood@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - imx8mm
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 run:
     steps:

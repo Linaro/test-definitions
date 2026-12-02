@@ -17,16 +17,9 @@ metadata:
                      difficult to guarantee a high responsiveness
     maintainer:
         - paolo.valente@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - I/O performance
-    devices:
-        - x86
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
         # Set of tests: 'throughput' benchmarks throughput, while

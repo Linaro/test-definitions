@@ -4,15 +4,9 @@ metadata:
     description: "Basic WLAN smoke tests"
     maintainer:
         - nicolas.dechesne@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - dragonboard410c
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # leave empty to auto-detect and test all wireless interfaces present

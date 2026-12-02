@@ -4,13 +4,6 @@ metadata:
     description: "Test if hardware graphics acceleration is enabled."
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - apq8016-sbc
-        - hi6220-hikey
     environment:
         - manual-test
 

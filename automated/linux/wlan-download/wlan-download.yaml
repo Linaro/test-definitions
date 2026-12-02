@@ -4,16 +4,9 @@ metadata:
     description: "Basic WLAN download test, requires ip, iw, wpa_supplicant and dhclient"
     maintainer:
         - anibal.limon@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - dragonboard410c
-        - dragonboard820c
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     DEVICE: wlan0

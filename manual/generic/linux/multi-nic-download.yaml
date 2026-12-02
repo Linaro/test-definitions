@@ -5,13 +5,6 @@ metadata:
     maintainer:
         - amit.khare@linaro.org
         - chase.qi@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

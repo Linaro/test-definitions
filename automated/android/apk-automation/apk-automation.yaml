@@ -5,14 +5,9 @@ metadata:
     maintainer:
         - milosz.wasilewski@linaro.org
         - chase.qi@linaro.org
-    os:
-        - android
-    devices:
-        - juno
-        - hi6220-hikey
-        - x15
-    scope:
-        - performance
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SKIP_INSTALL: "false"

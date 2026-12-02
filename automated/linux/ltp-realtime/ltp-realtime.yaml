@@ -8,16 +8,9 @@ metadata:
         - anders.roxell@linaro.org
         - mike.holmes@linaro.org
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - preempt-rt
-    devices:
-        - arndale
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 params:
     # LTP version
     LTP_VERSION: 20170516

@@ -4,22 +4,9 @@ metadata:
     description: "Run lmbench memory bandwidth and latency tests."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - performance
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 run:
     steps:
         - cd ./automated/linux/lmbench/

@@ -4,15 +4,6 @@ metadata:
     description: "Check 'Power OFF' feature from UI"
     maintainer:
         - amit.khare@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - hi6220-hikey
     environment:
         - manual-test
 

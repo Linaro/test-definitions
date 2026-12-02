@@ -4,15 +4,9 @@ metadata:
     description: "Part of ml-bench, pyarmnn-bench testing validity of pyarmnn pip wheels."
     maintainer:
         - theodore.grey@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - synquacer
-        - dragonboard-845c
-        - hi960-hikey
-        - stm32mp1
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 params:
     ARMNN_TARBALL: 'https://snapshots.linaro.org/components/armnn/latest/armnn.tar.xz'
     TEST_DIR: '/usr/local/bin'

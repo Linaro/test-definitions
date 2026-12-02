@@ -8,18 +8,12 @@ metadata:
     maintainer:
         - erin.liu@linaro.org
         - chase.qi@linaro.org
-    os:
-        - android
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - juno
-    scope:
-        - functional
-        - performance
     environment:
         - lava-test-shell
         - local-test-runner
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Specify device serial no. when more than one device connected.

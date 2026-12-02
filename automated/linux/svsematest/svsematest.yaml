@@ -7,25 +7,11 @@ metadata:
                   on one side and getting it on the other side."
     maintainer:
         - Daniel Wagner <wagi@monom.org>
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    scope:
-        - performance
-        - preempt-rt
     environment:
         - lava-test-shell
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Execute svsematest for given time

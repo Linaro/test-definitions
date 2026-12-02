@@ -4,15 +4,10 @@ metadata:
     description: "Linux kernel self test"
     maintainer:
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - functional
-    devices:
-        - all
+    dependency_path:
+        - /automated/bin/*/skipgen
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # List of tests to run

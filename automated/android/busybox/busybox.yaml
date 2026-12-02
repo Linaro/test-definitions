@@ -4,14 +4,9 @@ metadata:
     description: "Busybox smoke tests."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - juno
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 run:
     steps:

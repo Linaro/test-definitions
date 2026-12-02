@@ -5,13 +5,9 @@ metadata:
     maintainer:
         - yongqin.liu@linaro.org
         - chase.qi@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - juno
-        - hi6220-hikey
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Specify device serial no. when more than one device connected.

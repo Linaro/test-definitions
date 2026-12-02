@@ -6,17 +6,11 @@ metadata:
                   that kernel tick/resch interrups do not occur more than 1/sec."
     maintainer:
         - ravineet.singh@linaro.org
-    os:
-        - debian
-        - ubuntu
-    devices:
-        - juno
-        - arndale
-        - x86
-    scope:
-        - functional
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     ISOL_CORES:   "2,3"

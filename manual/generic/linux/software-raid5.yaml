@@ -6,20 +6,6 @@ metadata:
                   distributed parity."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
-        - moonshot
-        - thunderX
     environment:
         - manual-test
 

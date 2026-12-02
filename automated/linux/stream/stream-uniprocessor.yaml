@@ -6,21 +6,9 @@ metadata:
                   case run STREAM on a single processor."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - performance
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - d03
-        - d05
-        - moonshot
-        - thunderX
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 run:
     steps:

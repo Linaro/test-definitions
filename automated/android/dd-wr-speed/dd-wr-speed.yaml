@@ -4,16 +4,13 @@ metadata:
     description: "dd write/read speed test."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-    scope:
-        - performance
     environment:
         - lava-test-shell
         - local-test-runner
+    dependency_path:
+        - /automated/bin/*/busybox
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # /data partition will be tested by default.

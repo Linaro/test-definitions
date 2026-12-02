@@ -7,15 +7,6 @@ metadata:
         https://wiki.linaro.org/LEG/Engineering/LUV"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - luvOS
-    scope:
-        - functional
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
     environment:
         - manual-test
 

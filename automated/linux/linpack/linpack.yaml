@@ -5,21 +5,9 @@ metadata:
                   second(FLOPS)."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - performance
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     ARRAY_SIZE: "200"

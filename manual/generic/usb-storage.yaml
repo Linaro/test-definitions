@@ -4,19 +4,6 @@ metadata:
     description: "Basic test for USB keyboard functionality"
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - android
-        - linux
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
-        - hi6220-hikey
-        - apq8016-sbc
-        - hi6220-hikey
-        - apq8016-sbc
     environment:
         - manual-test
 

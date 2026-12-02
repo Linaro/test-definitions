@@ -5,19 +5,9 @@ metadata:
                   benchmark and comparison purposes."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - performance
-    devices:
-        - mustang
-        - d03
-        - d05
-        - ifc6410
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Specify test device. For example: sda

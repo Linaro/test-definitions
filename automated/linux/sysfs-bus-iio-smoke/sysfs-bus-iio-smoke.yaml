@@ -4,19 +4,11 @@ metadata:
     description: "Range checks for particular properties in the sysfs bus iio subsystem."
     maintainer:
         - luis.machado@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - functional
-        - performance
     environment:
         - lava-test-shell
-    devices:
-        - dragonboard410c
-        - dragonboard820c
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Parameters to be passed to the test.  These should be overriden based on

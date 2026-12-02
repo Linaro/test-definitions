@@ -7,23 +7,9 @@ metadata:
                   the latency between sending and receiving the message."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-        - openembedded
-    scope:
-        - performance
-        - preempt-rt
-    devices:
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - moonshot
-        - thunderX
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     DURATION: "5m"

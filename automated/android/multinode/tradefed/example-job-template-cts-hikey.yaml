@@ -155,10 +155,6 @@ actions:
           format: Lava-Test Test Definition 1.0
           name: enable-adb-tcpip
           description: "enable adb over tcpip"
-          os:
-          - ubuntu
-          scope:
-          - functional
         run:
           steps:
           - adb devices
@@ -186,10 +182,6 @@ actions:
           format: Lava-Test Test Definition 1.0
           name: test-adb-tcpip
           description: "test adb over tcpip"
-          os:
-          - ubuntu
-          scope:
-          - functional
         run:
           steps:
           - |

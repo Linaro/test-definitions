@@ -11,21 +11,10 @@ metadata:
 
     maintainer:
         - ryan.harkin@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-        - openembedded
-    scope:
-        - blkdev
-        - bonnie++
-        - performance
-        - functional
 
-    devices:
-        - rzn1d
-        - soca9
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
         DEVICE: "/dev/sdXN"

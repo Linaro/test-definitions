@@ -4,16 +4,6 @@ metadata:
     description: "Functional tests of hadoop"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - CentOS
-    scope:
-        - performance
-    devices:
-        - d02
-        - d03
-        - d05
-        - overdrive
-        - moonshot
     environment:
         - manual-test
 

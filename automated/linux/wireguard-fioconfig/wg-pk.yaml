@@ -7,19 +7,10 @@ metadata:
 
     maintainer:
         - brendan.wood@foundries.io
-    os:
-        - openembedded
-    scope:
-        - functional
 
-    devices:
-        - imx6mm-evk
-        - imx8mm-evk
-        - imx8mm-evk-sec
-        - imx8mp-evk
-        - imx8mq-evk
-        - bcm2711-rpi-4-b
-        - stm32mp32mp157c-dk2
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 run:
     steps:

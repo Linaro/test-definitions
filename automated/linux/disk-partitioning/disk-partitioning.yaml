@@ -4,19 +4,11 @@ metadata:
     description: "Disk partitioning test."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    devices:
-        - mustang
-        - hi6220-hikey
-        - apq8016-sbc
-    scope:
-        - functional
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # The existing disk label on the device will be destroyed,

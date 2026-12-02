@@ -4,10 +4,9 @@ metadata:
     description: "Run ion monitor tool to check memory leaks."
     maintainer:
         - axel.lebourhis@linaro.org
-    os:
-        - ubuntu
-    devices:
-        - lxc
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     HEAP: "/sys/kernel/debug/ion/display"

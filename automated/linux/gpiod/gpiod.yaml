@@ -5,13 +5,9 @@ metadata:
     maintainer:
         - anders.roxell@linaro.org
         - chase.qi@linaro.org
-    os:
-        - OE
-    scope:
-        - functional
-    devices:
-        - hikey
-        - x86
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 params:
     GPIOD_PATH: "/opt/libgpiod/bin/"
 

@@ -5,21 +5,9 @@ metadata:
     maintainer:
         - milosz.wasilewski@linaro.org
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - juno
-        - hi6220-hikey
-        - apq8016-sbc
-        - mustang
-        - d02
-        - d03
-        - overdrive
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Specify JDK vesion.

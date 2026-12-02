@@ -5,15 +5,9 @@ metadata:
                  Load and unload kernel modules.
     maintainer:
         - anders.roxell@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - rockpi4
-        - x86
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # If SKIPLIST is specified with a list of space separated modules then

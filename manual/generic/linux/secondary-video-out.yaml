@@ -4,15 +4,6 @@ metadata:
     description: "Test the secondary video output on hardware board."
     maintainer:
         - botao.sun@linaro.org
-    os:
-        - ubuntu
-        - openembedded
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
-        - arndale
     environment:
         - manual-test
 

@@ -6,18 +6,9 @@ metadata:
                   test runs apachebench against apache webserver"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - mustang
-        - overdrive
-        - d02
-        - d03
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SKIP_INSTALL: "False"

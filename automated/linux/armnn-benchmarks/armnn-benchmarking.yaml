@@ -5,12 +5,9 @@ metadata:
     description: "Carry out armnn-mlperf benchmark test."
     maintainer:
         - theodore.grey@linaro.org
-    os:
-        - debian
-    scope:
-        - functional
-    devices:
-        - synquacer
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 params:
     LINK_SNAPSHOT: 'https://snapshots.linaro.org/componenets/armnn/latest-master/armnn-full.tar.xz'
     MLPERF: 'https://github.com/arm-software/armnn-mlperf'

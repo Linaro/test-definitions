@@ -5,13 +5,9 @@ metadata:
     maintainer:
         - karsten@fairphone.com
         - softwareteam@fairphone.com
-    os:
-        - debian
-        - ubuntu
-    devices:
-        - lxc
-    scope:
-        - functional
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     DEVICE_WORKER_MAPPING_FILE: "/tmp/deviceWorkerMapping"

@@ -4,13 +4,6 @@ metadata:
     description: "Test if Bluetooth tethering works well"
     maintainer:
         - botao.sun@linaro.org
-    os:
-        - android
-    scope:
-        - functional
-    devices:
-        - panda
-        - panda-es
     environment:
         - manual-test
 

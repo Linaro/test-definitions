@@ -5,20 +5,9 @@ metadata:
                   reproduce the load of a real-world busy file server."
     maintainer:
         - chase.qi@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - fedora
-        - centos
-    scope:
-        - performance
-    devices:
-        - mustang
-        - overdrive
-        - moonshot
-        - thunderX
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # Blogbench run 30 iterations by default.

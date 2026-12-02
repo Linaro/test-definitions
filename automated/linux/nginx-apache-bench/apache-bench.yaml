@@ -6,18 +6,9 @@ metadata:
                   test runs apachebench against apache nginx"
     maintainer:
         - milosz.wasilewski@linaro.org
-    os:
-        - debian
-        - centos
-    scope:
-        - performance
-    devices:
-        - mustang
-        - overdrive
-        - thunderX
-        - d02
-        - d03
-        - d05
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SKIP_INSTALL: "False"

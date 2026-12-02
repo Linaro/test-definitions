@@ -6,14 +6,9 @@ metadata:
         provided by google.
     maintainer:
         - yongqin.liu@linaro.org
-    os:
-        - android
-    devices:
-        - db845c
-        - rb5
-        - sm8550
-    scope:
-        - functional
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # The url of the tests.zip file generated during the kernel build,

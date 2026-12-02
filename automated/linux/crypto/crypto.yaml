@@ -4,17 +4,11 @@ metadata:
     description: "Verify that every crypto algorithms pass their selftests"
     maintainer:
         - clabbe@baylibre.com
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - crypto
-    devices:
-        - all
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 run:
     steps:

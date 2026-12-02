@@ -4,16 +4,11 @@ metadata:
     description: "Collect the bionic-benchmarks data and try to analyse it."
     maintainer:
         - daniel.diaz@linaro.org
-    os:
-        - android
-    devices:
-        - juno
-        - hi6220-hikey
-        - x15
-    scope:
-        - performance
     environment:
         - lava-test-shell
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     LOOPS: "1"

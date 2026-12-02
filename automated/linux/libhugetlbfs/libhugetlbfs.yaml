@@ -10,22 +10,9 @@ metadata:
     maintainer:
         - steve.capper@linaro.org
         - naresh.kamboju@linaro.org
-    os:
-        - debian
-        - ubuntu
-        - centos
-        - fedora
-    scope:
-        - functional
-    devices:
-        - rtsm_ve-armv8
-        - arndale
-        - mustang
-        - overdrive
-        - d05
-        - d03
-        - hi6220-hikey
-        - apq8016-sbc
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     WORD_SIZE: "64"

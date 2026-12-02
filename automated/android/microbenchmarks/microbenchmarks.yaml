@@ -4,16 +4,12 @@ metadata:
     description: "Run ART microbenchmarks."
     maintainer:
         - vishal.bhoj@linaro.org
-    os:
-        - android
-    devices:
-        - pixel
-        - nexus5x
-    scope:
-        - performance
     environment:
         - lava-test-shell
         - local-test-runner
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     SNAPSHOTS_URL: ""

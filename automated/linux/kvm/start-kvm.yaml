@@ -4,17 +4,9 @@ metadata:
     description: "Start KVM for secondary testing"
     maintainer:
         - riku.voipio@linaro.org
-    scope:
-        - functional
-        - virtualization
-    os:
-        - ubuntu
-    devices:
-        - arndale
-        - vexpress-tc2
-        - mustang
-        - midway
-        - juno
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
 
 params:
     # guest architecture for constructing qemu command line
