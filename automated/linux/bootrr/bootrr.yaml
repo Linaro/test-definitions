@@ -19,4 +19,4 @@ run:
     steps:
         - cd automated/linux/bootrr
         # bootrr produces LAVA friendly output
-        - ./bootrr.sh -r "${REPOSITORY}" -s "S{SKIP_INSTALL}" -b "${BOARD}"
+        - ./bootrr.sh -r "${REPOSITORY}" -s "${SKIP_INSTALL}" -b "${BOARD}"
