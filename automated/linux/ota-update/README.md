@@ -21,7 +21,7 @@ shell is used as a part of the job. Example test job (testing part) below:
     definitions:
     - repository: http://github.com/linaro/test-definitions.git
       from: git
-      path: automated/linux/ota-upgrade/download-update.yaml
+      path: automated/linux/ota-update/download-update.yaml
       name: prepare-kernel-upgrade
 - test:
     namespace: before
@@ -73,7 +73,7 @@ shell is used as a part of the job. Example test job (testing part) below:
     definitions:
     - repository: http://github.com/linaro/test-definitions.git
       from: git
-      path: automated/linux/ota-upgrade/verify-upgrade.yaml
+      path: automated/linux/ota-update/verify-update.yaml
       name: verify-kernel-upgrade
       parameters:
         TARGET_VERSION: "123"
