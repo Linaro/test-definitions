@@ -833,13 +833,20 @@ class ResultParser(object):
         else:
             path = os.getcwd()
             os.chdir(self.test["test_path"])
-            if sys.version_info[0] < 3:
-                test_version = subprocess.check_output("git rev-parse HEAD", shell=True)
-            else:
-                test_version = subprocess.check_output(
-                    "git rev-parse HEAD", shell=True
-                ).decode("utf-8")
-            self.results["version"] = test_version.rstrip()
+            try:
+                test_version = (
+                    subprocess.check_output(
+                        ["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL
+                    )
+                    .decode("utf-8")
+                    .rstrip()
+                )
+            except (OSError, subprocess.CalledProcessError):
+                test_version = os.environ.get("TEST_DEFINITIONS_VERSION", "unknown")
+                self.logger.warning(
+                    "Not a git checkout, recording the test version as %s", test_version
+                )
+            self.results["version"] = test_version
             os.chdir(path)
         self.lava_run = args.lava_run
         if self.lava_run and not shutil.which("lava-test-case"):
