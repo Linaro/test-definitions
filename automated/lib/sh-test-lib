@@ -802,3 +802,164 @@ compare_test_value() {
         report_fail "${test_name}"
     fi
 }
+
+# Accept sysfs CPU lists, not the stride and group syntax of kernel parameters.
+# Cap CPU indices at 20 bits to bound expansion even for malformed input.
+cpu_list_expand() {
+    printf '%s\n' "$1" | awk -F, '
+        NR != 1 { exit 1 }
+        {
+            for (j = 1; j <= NF; j++) {
+                gsub(/^[[:space:]]+|[[:space:]]+$/, "", $j)
+                if ($j !~ /^[0-9]+(-[0-9]+)?$/) exit 1
+                n = split($j, a, "-")
+                first[j] = a[1] + 0
+                last[j] = a[n] + 0
+                if (last[j] < first[j] || last[j] > 1048575) exit 1
+            }
+            count = NF
+        }
+        END {
+            if (NR != 1 || !count) exit 1
+            for (j = 1; j <= count; j++)
+                for (i = first[j]; i <= last[j]; i++) print i
+        }'
+}
+
+cpu_list_count() {
+    local cpus
+    cpus="$(cpu_list_expand "$1")" || return 1
+    printf '%s\n' "${cpus}" | wc -l
+}
+
+# A name can refer to more than one processor, e.g. two cdsp instances.
+remoteproc_dirs() {
+    local dir
+    [ -n "$1" ] || return 1
+    for dir in /sys/class/remoteproc/remoteproc*; do
+        [ -e "${dir}" ] || continue
+        [ "$(cat "${dir}/name" 2>/dev/null)" = "$1" ] && echo "${dir}"
+    done
+    return 0
+}
+
+remoteproc_dir() {
+    remoteproc_dirs "$1" | head -n 1
+}
+
+# Pass a directory to keep polling the same instance on multi-DSP systems.
+remoteproc_state() {
+    local dir
+    case "$1" in
+        /*) dir="$1" ;;
+        *) dir="$(remoteproc_dir "$1")" ;;
+    esac
+    [ -n "${dir}" ] && cat "${dir}/state" 2>/dev/null
+}
+
+# remoteproc_wait_state <name or directory> <state> <seconds>
+remoteproc_wait_state() {
+    local elapsed=0
+    while [ "$(remoteproc_state "$1")" != "$2" ]; do
+        [ "${elapsed}" -lt "$3" ] || return 1
+        sleep 1
+        elapsed=$((elapsed + 1))
+    done
+    echo "${elapsed}"
+}
+
+KERNEL_WARNING_RE='WARNING:'
+KERNEL_BUG_RE='BUG:'
+KERNEL_OOPS_RE='Oops|Internal error|Unable to handle'
+KERNEL_TRACE_RE='Call [Tt]race:'
+KERNEL_PANIC_RE='Kernel panic'
+# shellcheck disable=SC2034
+KERNEL_ERROR_RE="${KERNEL_WARNING_RE}|${KERNEL_BUG_RE}|${KERNEL_OOPS_RE}|${KERNEL_TRACE_RE}|${KERNEL_PANIC_RE}"
+
+kmsg_mark() {
+    printf '<6>%s\n' "$1" 2>/dev/null > /dev/kmsg
+}
+
+# dmesg_since_mark <tag> [saved log]. Log timestamps stop during suspend
+# while uptime advances. Keep the whole log if the marker has rolled out.
+dmesg_since_mark() {
+    local log
+    if [ -z "${2:-}" ]; then
+        log="$(dmesg)" || return 1
+        [ -n "${log}" ] || return 0
+        printf '%s\n' "${log}" | dmesg_since_mark "$1" -
+        return
+    fi
+    awk -v m="$1" '
+        {
+            lines[++n] = $0
+            if (m != "" && ($0 == m ||
+                (length($0) > length(m) && substr($0, length($0) - length(m)) == " " m)))
+                mark = n
+        }
+        END {
+            for (i = mark + 1; i <= n; i++) print lines[i]
+        }
+    ' "$2"
+}
+
+# Do not wait indefinitely for a sysfs writer stuck in the kernel.
+bounded_wait() {
+    local ticks=0 step=1 limit="$2"
+    if sleep 0.0 2>/dev/null; then
+        step=0.1
+        limit=$((limit * 10))
+    fi
+    while kill -0 "$1" 2>/dev/null; do
+        if [ "${ticks}" -ge "${limit}" ]; then
+            kill "$1" 2>/dev/null || :
+            sleep 1
+            if kill -9 "$1" 2>/dev/null; then
+                sleep "${step}"
+            fi
+            # SIGKILL may still be pending in uninterruptible sleep.
+            if ! kill -0 "$1" 2>/dev/null; then
+                wait "$1" 2>/dev/null || :
+            fi
+            warn_msg "timed out after $2 s"
+            return 124
+        fi
+        sleep "${step}"
+        ticks=$((ticks + 1))
+    done
+    wait "$1"
+}
+
+# bounded <seconds> <command> [args...]
+bounded() {
+    local seconds="$1"
+    shift
+    # Avoid a polling delay between hotplug cycles. BusyBox timeout
+    # lacks GNU kill-after and has different timeout exit codes.
+    if [ -z "${bounded_timeout:-}" ]; then
+        bounded_timeout=no
+        if timeout --kill-after=1 1 true >/dev/null 2>&1; then
+            bounded_timeout=yes
+        fi
+    fi
+    if [ "${bounded_timeout}" = yes ] && [ "${seconds}" -gt 0 ]; then
+        timeout --kill-after=1 "${seconds}" "$@"
+        return
+    fi
+    "$@" &
+    bounded_wait "$!" "${seconds}"
+}
+
+cpu_load_start() {
+    CPU_LOAD_PID=""
+    command -v stress-ng >/dev/null || return 1
+    stress-ng --cpu 0 --timeout "${1}s" --metrics-brief > "${2:-/dev/null}" 2>&1 &
+    CPU_LOAD_PID=$!
+}
+
+cpu_load_stop() {
+    [ -n "${CPU_LOAD_PID}" ] || return 0
+    kill "${CPU_LOAD_PID}" 2>/dev/null
+    wait "${CPU_LOAD_PID}" 2>/dev/null
+    CPU_LOAD_PID=""
+}
