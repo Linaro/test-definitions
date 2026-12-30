@@ -135,7 +135,13 @@ report_skip() {
 
 scan_dmesg_for_errors() {
 	echo "=== Scanning dmesg for errors ==="
-	dmesg -l 0,1,2,3,4,5 | grep -Ei "BUG:|WARNING:|Oops:|Call Trace:" && report_fail "dmesg_error_scan" || report_pass "dmesg_error_scan"
+	if ! dmesg -l 0,1,2,3,4,5 > "${OUTPUT}/dmesg.txt"; then
+		report_skip "dmesg_error_scan"
+	elif grep -E "${KERNEL_ERROR_RE}" "${OUTPUT}/dmesg.txt"; then
+		report_fail "dmesg_error_scan"
+	else
+		report_pass "dmesg_error_scan"
+	fi
 }
 
 check_module_unloaded() {
