@@ -6,7 +6,9 @@
 #
 # Check that the remoteprocs which the kernel is expected to boot are running,
 # to catch regressions where a DSP silently fails to come up, e.g. because its
-# firmware could not be loaded.
+# firmware could not be loaded, and that none of them has crashed since boot:
+# a remoteproc that crashes and is recovered is running again by the time
+# its state is read.
 
 # shellcheck disable=SC1091,SC2034,SC2039
 . ../../lib/sh-test-lib
@@ -44,16 +46,6 @@ list_remoteprocs() {
     done
 }
 
-# list the sysfs directories of the remoteprocs named $1, one per line; a name
-# is not guaranteed to be unique, e.g. some SoCs have two cdsp instances
-remoteprocs_by_name() {
-    local name="$1"
-    for dir in $(list_remoteprocs); do
-        [ "$(cat "${dir}/name")" = "${name}" ] && echo "${dir}"
-    done
-    return 0
-}
-
 # print a stable identifier for the remoteproc in sysfs directory $1; the
 # remoteprocN index is assigned in probe order and may change across boots, so
 # derive the identifier from the underlying platform device instead
@@ -78,7 +70,7 @@ test_case_name() {
     local dir="$1"
     local name
     name="$(cat "${dir}/name")"
-    if [ "$(remoteprocs_by_name "${name}" | wc -l)" -gt 1 ]; then
+    if [ "$(remoteproc_dirs "${name}" | wc -l)" -gt 1 ]; then
         echo "remoteproc-${name}-$(remoteproc_id "${dir}")-running"
     else
         echo "remoteproc-${name}-running"
@@ -93,7 +85,7 @@ test_remoteproc_state() {
     local test_case
 
     name="$(cat "${dir}/name")"
-    state="$(cat "${dir}/state" 2>/dev/null)"
+    state="$(remoteproc_state "${dir}")"
     test_case="$(test_case_name "${dir}")"
     info_msg "$(basename "${dir}") ${name} state is ${state:-unreadable}"
 
@@ -111,6 +103,16 @@ test_remoteproc_state() {
       running|attached) report_pass "${test_case}" ;;
       *) report_fail "${test_case}" ;;
     esac
+
+    # rproc_report_crash() logs "remoteproc<N>: crash detected in <name>: ..."
+    crash_case="${test_case%-running}-no-crash"
+    if ! dmesg > "${OUTPUT}/dmesg.txt" 2>/dev/null; then
+        report_skip "${crash_case}"
+    elif grep -F "$(basename "${dir}"): crash detected in ${name}:" "${OUTPUT}/dmesg.txt"; then
+        report_fail "${crash_case}"
+    else
+        report_pass "${crash_case}"
+    fi
 }
 
 # helper function to wait for remoteproc(s) to be enumerated. When DEVICE is
@@ -123,7 +125,7 @@ wait_for_device() {
           # wait for all of the requested remoteprocs, not just the first one
           missing=""
           for name in ${DEVICE}; do
-              [ -z "$(remoteprocs_by_name "${name}")" ] && missing="${name}"
+              [ -z "$(remoteproc_dirs "${name}")" ] && missing="${name}"
           done
           [ -z "${missing}" ] && break
       else
@@ -157,7 +159,7 @@ if [ -n "${DEVICE}" ]; then
     # which is not expected to be running anyway
     dirs=""
     for name in ${DEVICE}; do
-        found="$(remoteprocs_by_name "${name}")"
+        found="$(remoteproc_dirs "${name}")"
         if [ -z "${found}" ]; then
             info_msg "No remoteproc named ${name}"
             if is_skipped "${name}"; then
