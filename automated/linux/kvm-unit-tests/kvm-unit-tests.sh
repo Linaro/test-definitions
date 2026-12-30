@@ -33,6 +33,34 @@ parse_output() {
 
 kvm_unit_tests_run_test() {
     info_msg "running kvm unit tests ..."
+    # BusyBox has no getconf, which the run scripts count the CPUs with.
+    if ! command -v getconf > /dev/null; then
+        MAX_SMP="$(nproc)"
+        export MAX_SMP
+    fi
+    # The run scripts bound each test with timeout -k 1s --foreground. BusyBox
+    # timeout has no --foreground as it always runs the command that way, so
+    # drop the option.
+    if ! timeout --foreground 1 true 2> /dev/null; then
+        if timeout -k 1s 1 true 2> /dev/null; then
+            mkdir -p "${OUTPUT}/bin"
+            cat > "${OUTPUT}/bin/timeout" << EOF
+#!/bin/sh
+PATH="${PATH}"
+for arg; do
+    shift
+    [ "\${arg}" = "--foreground" ] || set -- "\$@" "\${arg}"
+done
+exec timeout "\$@"
+EOF
+            chmod +x "${OUTPUT}/bin/timeout"
+            PATH="${OUTPUT}/bin:${PATH}"
+        else
+            warn_msg "no timeout -k: per-test time limits disabled"
+            TIMEOUT=0
+            export TIMEOUT
+        fi
+    fi
     if [ "${SMP}" = "false" ]; then
         taskset -c 0 ./run_tests.sh -a -t -v | tee -a "${RESULT_LOG}"
     else
