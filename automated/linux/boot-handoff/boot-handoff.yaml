@@ -1,0 +1,52 @@
+metadata:
+    format: Lava-Test Test Definition 1.0
+    name: boot-handoff
+    description: "Check the state the boot firmware hands over to Linux:
+      the boot CPU, the number of CPUs brought up, the exception level all
+      CPUs started at, KVM mode, the TEE driver and /dev/tee0, and the
+      PSCI CPU PM domain mode. Optionally check kernel, rootfs and SMBIOS
+      build IDs. With MAXCPUS, check the boot count before bringing the
+      remaining CPUs online. Log checks skip when dmesg is unavailable."
+    maintainer:
+        - tyler.baker@oss.qualcomm.com
+    dependency_path:
+        - /automated/lib/*
+        - /automated/utils/*
+
+params:
+    # MPIDR of the expected boot CPU, e.g. 0x10000; empty skips the check.
+    BOOT_CPU: ""
+    # Number online at boot, defaults to all present CPUs.
+    # MAXCPUS overrides CPUS and enables hotplug. Use auto to read
+    # maxcpus= from /proc/cmdline or a number to check its value.
+    MAXCPUS: ""
+    # Skip CPUs refused for a capability conflict with the boot CPUs.
+    ALLOW_CAPABILITY_CONFLICT: "true"
+    CPUS: ""
+    # Exception level all CPUs must have entered the kernel at (EL2, EL1);
+    # empty skips the check.
+    EXCEPTION_LEVEL: ""
+    # KVM mode: any, vhe, nvhe, protected; none or empty skips KVM.
+    KVM: ""
+    # TEE: optee (driver and /dev/tee0), any (/dev/tee0 only); none or
+    # empty skips the TEE.
+    TEE: ""
+    # PSCI CPU PM domain mode: osi or pc; empty skips the check.
+    PSCI_MODE: ""
+    # Component IDs default to FINGERPRINT. Empty IDs skip that check.
+    FINGERPRINT: ""
+    LINUX_FINGERPRINT: ""
+    ROOTFS_FINGERPRINT: ""
+    # Set to none to skip SMBIOS even when FINGERPRINT is set.
+    FIRMWARE_FINGERPRINT: ""
+    ROOTFS_FILES: "/etc/issue /etc/os-release"
+
+run:
+    steps:
+        - cd ./automated/linux/boot-handoff/
+        - >-
+          ./boot-handoff.sh -b "${BOOT_CPU}" -c "${CPUS}" -e "${EXCEPTION_LEVEL}" -k "${KVM}" -t "${TEE}" -p "${PSCI_MODE}"
+          -f "${FINGERPRINT}" -l "${LINUX_FINGERPRINT}" -r "${ROOTFS_FINGERPRINT}"
+          -F "${FIRMWARE_FINGERPRINT}" -R "${ROOTFS_FILES}"
+          -n "${MAXCPUS}" -a "${ALLOW_CAPABILITY_CONFLICT}"
+        - ../../utils/send-to-lava.sh ./output/result.txt
