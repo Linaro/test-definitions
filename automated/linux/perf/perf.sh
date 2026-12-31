@@ -110,7 +110,9 @@ run_perf_test() {
     # Test 'perf test'
     info_msg "Performing 'perf test'..."
     set -- -v
-    if [ "${PARALLEL_TESTS}" != "true" ]; then
+    # Before v6.10 perf only ran one test at a time, and had no option for it
+    if [ "${PARALLEL_TESTS}" != "true" ] &&
+        perf test -h 2>&1 | grep -q -- '--sequential'; then
         set -- -S "$@"
     fi
     if [ -n "${SKIP_TEST_NAMES}" ]; then
