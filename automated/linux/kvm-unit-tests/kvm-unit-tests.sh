@@ -4,6 +4,8 @@ set -x
 . ../../lib/sh-test-lib
 
 OUTPUT="$(pwd)/output"
+# parse-output.py writes the logs of failed tests there
+export OUTPUT
 RESULT_FILE="${OUTPUT}/result.txt"
 RESULT_LOG="${OUTPUT}/result_log.txt"
 SKIP_INSTALL="false"

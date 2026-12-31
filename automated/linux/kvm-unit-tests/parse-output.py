@@ -8,10 +8,10 @@ def make_log_file(name, error_log):
     output_dir = os.environ["OUTPUT"]
     try:
         log_file = open(f"{output_dir}/{name}.log", "w")
-        log_file.writelines(error_log)
+        log_file.write(f"{error_log}\n")
         log_file.close()
     except OSError as e:
-        print(f"Error writing to file {output}/{name}.log: {e}")
+        print(f"Error writing to file {output_dir}/{name}.log: {e}", file=sys.stderr)
 
 
 def parse_line(line):
@@ -37,9 +37,7 @@ def parse_line(line):
     description = parts[1].strip()
 
     if ": " in description and result == "fail":
-        desc_part, error_part = description.split(": ", 1)
-        description = desc_part.strip()
-        error_log = error_part.strip()
+        error_log = description.split(": ", 1)[1].strip()
 
     if "# skip" in description.lower():
         result = "skip"
@@ -75,12 +73,14 @@ def main():
     for line in lines:
         result, description, error_log = parse_line(line)
 
-        if result == "fail" and description:
-            make_log_file(description, error_log)
-
         if not result or not description:
             continue
-        print(f"{sanitize_description(description)} {result}")
+
+        # send-to-lava.sh looks for the log by the name in the results
+        name = sanitize_description(description)
+        if result == "fail":
+            make_log_file(name, error_log or description)
+        print(f"{name} {result}")
 
 
 if __name__ == "__main__":
