@@ -117,16 +117,25 @@ run_perf_test() {
     fi
     if [ -n "${SKIP_TEST_NAMES}" ]; then
         info_msg "Checking perf --skip-name support"
-        if ! perf test -h 2>&1 | grep -q -- '--skip-name'; then
-            report_fail "perf-skip-name-support"
-            return
-        fi
-        while IFS= read -r test_name; do
-            [ -z "${test_name}" ] && continue
-            set -- "$@" --skip-name "${test_name}"
-        done <<EOF
+        if perf test -h 2>&1 | grep -q -- '--skip-name'; then
+            while IFS= read -r test_name; do
+                [ -z "${test_name}" ] && continue
+                set -- "$@" --skip-name "${test_name}"
+            done <<EOF
 ${SKIP_TEST_NAMES}
 EOF
+        else
+            # Other versions only take the numbers, which "list" has
+            perf test list > "${OUTPUT}/perf-list.txt" 2>&1
+            if ! skip_numbers="$(./find-tests.py "${SKIP_TEST_NAMES}" \
+                < "${OUTPUT}/perf-list.txt")"; then
+                report_fail "perf-skip-names"
+                return
+            fi
+            if [ -n "${skip_numbers}" ]; then
+                set -- "$@" -s "${skip_numbers}"
+            fi
+        fi
     fi
     # Keep live output without losing perf's status to tee in this POSIX shell.
     perf_test_exit="${OUTPUT}/perf-test.exit"

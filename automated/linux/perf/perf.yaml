@@ -16,7 +16,7 @@ params:
     SKIP_INSTALL: false
     PARALLEL_TESTS: false
     TESTPROG_URL: ""
-    # One exact name per line; requires perf --skip-name support.
+    # One exact name per line, as "perf test list" has it.
     SKIP_TEST_NAMES: ""
 
 run:
