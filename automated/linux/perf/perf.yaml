@@ -20,9 +20,11 @@ params:
     SKIP_TEST_NAMES: ""
     # Seconds until perf test is stopped, to have the results so far.
     TEST_TIMEOUT: 0
+    # Seconds that each test may take, instead of perf's own limit.
+    PER_TEST_TIMEOUT: ""
 
 run:
     steps:
         - cd ./automated/linux/perf/
-        - ./perf.sh -s "${SKIP_INSTALL}" -p "${PARALLEL_TESTS}" -u "${TESTPROG_URL}" -n "${SKIP_TEST_NAMES}" -t "${TEST_TIMEOUT}"
+        - ./perf.sh -s "${SKIP_INSTALL}" -p "${PARALLEL_TESTS}" -u "${TESTPROG_URL}" -n "${SKIP_TEST_NAMES}" -t "${TEST_TIMEOUT}" -l "${PER_TEST_TIMEOUT}"
         - ../../utils/send-to-lava.sh ./output/result.txt

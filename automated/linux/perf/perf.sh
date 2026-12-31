@@ -11,6 +11,7 @@ PARALLEL_TESTS="false"
 TESTPROG_URL=""
 SKIP_TEST_NAMES=""
 TEST_TIMEOUT="0"
+PER_TEST_TIMEOUT=""
 # List of test cases
 TEST="record report stat test"
 # PERF version
@@ -23,16 +24,18 @@ usage() {
     echo " [-u <url>]               Download an installed perf tar archive" 1>&2
     echo " [-n <names>]             Exact perf test names to skip, one per line" 1>&2
     echo " [-t <seconds>]           Stop perf test after this long, 0 for never" 1>&2
+    echo " [-l <seconds>]           Limit for each perf test, if perf has one" 1>&2
     exit 1
 }
 
-while getopts "s:p:u:n:t:h" arg; do
+while getopts "s:p:u:n:t:l:h" arg; do
    case "$arg" in
      s) SKIP_INSTALL="${OPTARG}";;
      p) PARALLEL_TESTS="${OPTARG}";;
      u) TESTPROG_URL="${OPTARG}";;
      n) SKIP_TEST_NAMES="${OPTARG}";;
      t) TEST_TIMEOUT="${OPTARG}";;
+     l) PER_TEST_TIMEOUT="${OPTARG}";;
      h|*) usage ;;
    esac
 done
@@ -117,6 +120,10 @@ run_perf_test() {
     if [ "${PARALLEL_TESTS}" != "true" ] &&
         perf test -h 2>&1 | grep -q -- '--sequential'; then
         set -- -S "$@"
+    fi
+    if [ -n "${PER_TEST_TIMEOUT}" ] &&
+        perf test -h 2>&1 | grep -q -- '--timeout'; then
+        set -- "$@" --timeout "${PER_TEST_TIMEOUT}"
     fi
     if [ -n "${SKIP_TEST_NAMES}" ]; then
         info_msg "Checking perf --skip-name support"

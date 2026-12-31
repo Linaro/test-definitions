@@ -20,3 +20,7 @@ Leave it empty to run without CI exclusions.
 Results are only sent once perf has finished. Set `TEST_TIMEOUT` to a number of
 seconds that is less than the job allows, so that a test that hangs doesn't
 lose the results of those before it. `perf_test_timeout` fails if it was needed.
+
+Newer versions of perf also stop each test that takes too long, by default after
+120 seconds. Set `PER_TEST_TIMEOUT` for another limit on slow boards. It does
+nothing if perf has no `--timeout` option.
