@@ -10,6 +10,7 @@ SKIP_INSTALL="false"
 PARALLEL_TESTS="false"
 TESTPROG_URL=""
 SKIP_TEST_NAMES=""
+TEST_TIMEOUT="0"
 # List of test cases
 TEST="record report stat test"
 # PERF version
@@ -21,15 +22,17 @@ usage() {
     echo " [-p <true|false>]        Run tests in parallel" 1>&2
     echo " [-u <url>]               Download an installed perf tar archive" 1>&2
     echo " [-n <names>]             Exact perf test names to skip, one per line" 1>&2
+    echo " [-t <seconds>]           Stop perf test after this long, 0 for never" 1>&2
     exit 1
 }
 
-while getopts "s:p:u:n:h" arg; do
+while getopts "s:p:u:n:t:h" arg; do
    case "$arg" in
      s) SKIP_INSTALL="${OPTARG}";;
      p) PARALLEL_TESTS="${OPTARG}";;
      u) TESTPROG_URL="${OPTARG}";;
      n) SKIP_TEST_NAMES="${OPTARG}";;
+     t) TEST_TIMEOUT="${OPTARG}";;
      h|*) usage ;;
    esac
 done
@@ -140,9 +143,17 @@ EOF
     # Keep live output without losing perf's status to tee in this POSIX shell.
     perf_test_exit="${OUTPUT}/perf-test.exit"
     {
-        perf test "$@"
+        if [ "${TEST_TIMEOUT}" -gt 0 ]; then
+            timeout -k 10 "${TEST_TIMEOUT}" perf test "$@"
+        else
+            perf test "$@"
+        fi
         echo "$?" > "${perf_test_exit}"
     } 2>&1 | tee "${RESULT_LOG}"
+    # What timeout exits with if it had to stop or kill perf
+    case "$(cat "${perf_test_exit}")" in
+      124|137) report_fail "perf_test_timeout" ;;
+    esac
     if [ "$(cat "${perf_test_exit}")" = "0" ]; then
         report_pass "perf_test"
     else

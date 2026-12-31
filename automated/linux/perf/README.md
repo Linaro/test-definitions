@@ -16,3 +16,7 @@ it. If perf has no `--skip-name` option then the numbers of the tests are looked
 up for `--skip`, which can only leave out whole tests and not parts of one.
 Unmatched names report failures.
 Leave it empty to run without CI exclusions.
+
+Results are only sent once perf has finished. Set `TEST_TIMEOUT` to a number of
+seconds that is less than the job allows, so that a test that hangs doesn't
+lose the results of those before it. `perf_test_timeout` fails if it was needed.
