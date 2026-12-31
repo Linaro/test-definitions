@@ -8,10 +8,10 @@ def make_log_file(name, error_log):
     output_dir = os.environ["OUTPUT"]
     try:
         log_file = open(f"{output_dir}/{name}.log", "w")
-        log_file.writelines(error_log)
+        log_file.write(f"{error_log}\n")
         log_file.close()
     except OSError as e:
-        print(f"Error writing to file {output}/{name}.log: {e}")
+        print(f"Error writing to file {output_dir}/{name}.log: {e}", file=sys.stderr)
 
 
 def parse_line(line):
@@ -76,7 +76,7 @@ def main():
         result, description, error_log = parse_line(line)
 
         if result == "fail" and description:
-            make_log_file(description, error_log)
+            make_log_file(description, error_log or description)
 
         if not result or not description:
             continue
