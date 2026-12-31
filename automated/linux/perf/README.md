@@ -14,7 +14,8 @@ reports missing libraries before any functional tests run.
 `SKIP_TEST_NAMES` accepts one exact test name per line, as `perf test list` has
 it. If perf has no `--skip-name` option then the numbers of the tests are looked
 up for `--skip`, which can only leave out whole tests and not parts of one.
-Unmatched names report failures.
+A name that perf doesn't have is reported as skipped, so that one list can be
+used with several versions. With `--skip-name` it is up to perf.
 Leave it empty to run without CI exclusions.
 
 Results are only sent once perf has finished. Set `TEST_TIMEOUT` to a number of

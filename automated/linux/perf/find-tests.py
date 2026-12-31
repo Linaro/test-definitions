@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Print the numbers of the tests whose names are given, one per line, from
-the output of "perf test list" on standard input."""
+"""Look up the tests whose names are given, one per line, in the output of
+"perf test list" on standard input. Print their numbers on one line, and then
+any names that perf doesn't have, one per line."""
 
 import re
 import sys
@@ -12,8 +13,6 @@ for line in sys.stdin:
     if match:
         numbers.setdefault(match.group(2), []).append(match.group(1))
 
-missing = sorted(wanted - set(numbers))
-if missing:
-    print("perf has no test called: " + ", ".join(missing), file=sys.stderr)
-    sys.exit(1)
-print(",".join(number for name in sorted(wanted) for number in numbers[name]))
+print(",".join(n for name in sorted(wanted) for n in numbers.get(name, [])))
+for name in sorted(wanted - set(numbers)):
+    print(name)

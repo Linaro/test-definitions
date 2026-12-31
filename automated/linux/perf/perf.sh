@@ -137,11 +137,16 @@ EOF
         else
             # Other versions only take the numbers, which "list" has
             perf test list > "${OUTPUT}/perf-list.txt" 2>&1
-            if ! skip_numbers="$(./find-tests.py "${SKIP_TEST_NAMES}" \
+            if ! found="$(./find-tests.py "${SKIP_TEST_NAMES}" \
                 < "${OUTPUT}/perf-list.txt")"; then
                 report_fail "perf-skip-names"
                 return
             fi
+            skip_numbers="$(echo "${found}" | head -n 1)"
+            # As perf would write it, for a result with the name that the test
+            # has with versions of perf that do have it
+            echo "${found}" | sed -n '2,$s/.*/  0: & : Skip (not in this perf)/p' |
+                tee "${RESULT_LOG}"
             if [ -n "${skip_numbers}" ]; then
                 set -- "$@" -s "${skip_numbers}"
             fi
@@ -156,7 +161,7 @@ EOF
             perf test "$@"
         fi
         echo "$?" > "${perf_test_exit}"
-    } 2>&1 | tee "${RESULT_LOG}"
+    } 2>&1 | tee -a "${RESULT_LOG}"
     # What timeout exits with if it had to stop or kill perf
     case "$(cat "${perf_test_exit}")" in
       124|137) report_fail "perf_test_timeout" ;;
