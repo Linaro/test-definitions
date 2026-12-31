@@ -20,6 +20,11 @@ for line in sys.stdin:
         tests = line.replace(" FAILED!", "")
         ascii_test_line = slugify(tests)
         print(f"{ascii_test_line} fail")
+    elif line.endswith(" TIMEOUT!\n"):
+        # Newer versions of perf give up on a test that takes too long
+        tests = line.replace(" TIMEOUT!", "")
+        ascii_test_line = slugify(tests)
+        print(f"{ascii_test_line} fail")
     elif line.endswith(" Skip\n") or " Skip (" in line:
         tests = re.sub(" Skip.*$", "", line)
         ascii_test_line = slugify(tests)
